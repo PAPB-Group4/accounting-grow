@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.alduraimron.accountinggrow.ui.TabButton
 
 @Composable
 fun TransactionScreen(navController: NavHostController) {
@@ -191,25 +192,5 @@ fun TransactionScreen(navController: NavHostController) {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun TabButton(text: String, isSelected: Boolean, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .background(
-                if (isSelected) Color(0xFF1E88E5) else Color(0xFFF5F5F5),
-                shape = RoundedCornerShape(8.dp)
-            )
-            .padding(12.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (isSelected) Color.White else Color.Gray
-        )
     }
 }

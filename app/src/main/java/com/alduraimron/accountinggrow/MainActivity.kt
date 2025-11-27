@@ -3,26 +3,25 @@ package com.alduraimron.accountinggrow
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.alduraimron.accountinggrow.ui.screens.AddSavingScreen
 import com.alduraimron.accountinggrow.ui.screens.DashboardScreen
 import com.alduraimron.accountinggrow.ui.screens.LoginScreen
 import com.alduraimron.accountinggrow.ui.screens.OnboardingScreen
 import com.alduraimron.accountinggrow.ui.screens.PinScreen
 import com.alduraimron.accountinggrow.ui.screens.ReportScreen
+import com.alduraimron.accountinggrow.ui.screens.SavingScreen
 import com.alduraimron.accountinggrow.ui.screens.SplashScreen
 import com.alduraimron.accountinggrow.ui.screens.TransactionScreen
+import com.alduraimron.accountinggrow.ui.screens.auth.AuthViewModel
 import com.alduraimron.accountinggrow.ui.theme.AccountingGrowTheme
 
 class MainActivity : ComponentActivity() {
@@ -44,6 +43,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
+    val authViewModel: AuthViewModel = viewModel()
 
     NavHost(
         navController = navController,
@@ -56,7 +56,9 @@ fun AppNavigation() {
             OnboardingScreen(navController)
         }
         composable("login") {
-            LoginScreen(navController)
+            LoginScreen(
+                navController = navController,
+                authViewModel = authViewModel)
         }
         composable("pin") {
             PinScreen(navController)
@@ -69,6 +71,12 @@ fun AppNavigation() {
         }
         composable("report") {
             ReportScreen(navController)
+        }
+        composable("saving") {
+            SavingScreen(navController)
+        }
+        composable("add_saving") {
+            AddSavingScreen(navController)
         }
     }
 }
